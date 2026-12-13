@@ -1,0 +1,118 @@
+.spuddy {
+  width: min(52vw, 200px);
+  height: auto;
+  overflow: visible;
+}
+
+.spuddy * {
+  transform-box: fill-box;
+}
+
+.spuddy__shadow {
+  fill: #000;
+  opacity: 0.18;
+}
+
+.spuddy__body {
+  transform-origin: 50% 100%;
+}
+
+/* Eyelids sit low and smug, and drop all the way to blink. */
+.spuddy__lid {
+  transform-origin: 50% 100%;
+  translate: 0 24px;
+  animation: spuddy-blink 5.2s infinite;
+}
+
+.spuddy__eye:nth-of-type(2) .spuddy__lid {
+  animation-delay: 0.04s;
+}
+
+@keyframes spuddy-blink {
+  0%,
+  93%,
+  100% {
+    translate: 0 24px;
+  }
+  95.5% {
+    translate: 0 60px;
+  }
+}
+
+.spuddy__pupil,
+.spuddy__brows {
+  transition: translate 0.3s ease;
+}
+
+.spuddy__mouth {
+  transform-origin: 50% 50%;
+  opacity: 0;
+}
+
+/* Thinking: wobble, look up, raise both eyebrows. */
+.spuddy--thinking .spuddy__body {
+  animation: spuddy-wobble 0.5s ease-in-out infinite alternate;
+}
+
+.spuddy--thinking .spuddy__pupil {
+  translate: -5px -11px;
+}
+
+.spuddy--thinking .spuddy__brows {
+  translate: 0 -6px;
+}
+
+.spuddy--thinking .spuddy__lid {
+  animation: none;
+  translate: 0 14px;
+}
+
+@keyframes spuddy-wobble {
+  from {
+    rotate: -6deg;
+  }
+  to {
+    rotate: 6deg;
+  }
+}
+
+/* Talking: flap the mouth and bounce a little. */
+.spuddy--talking .spuddy__smirk {
+  opacity: 0;
+}
+
+.spuddy--talking .spuddy__mouth {
+  opacity: 1;
+  animation: spuddy-flap 0.16s ease-in-out infinite alternate;
+}
+
+.spuddy--talking .spuddy__body {
+  animation: spuddy-bounce 0.32s ease-in-out infinite alternate;
+}
+
+@keyframes spuddy-flap {
+  from {
+    scale: 1 0.3;
+  }
+  to {
+    scale: 1 1;
+  }
+}
+
+@keyframes spuddy-bounce {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 0 -4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spuddy *,
+  .spuddy--thinking .spuddy__body,
+  .spuddy--talking .spuddy__body,
+  .spuddy--talking .spuddy__mouth {
+    animation: none;
+  }
+}
